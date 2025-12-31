@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎉 Fanta Pedrocchi 2026 🎉</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0f0f23 0%, #1a0033 50%, #000 100%);
+      color: #ffffff;
+      min-height: 100vh;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+    .header {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(255,20,147,0.15));
+      padding: 40px 20px;
+      border-radius: 24px;
+      margin-bottom: 40px;
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,215,0,0.2);
+    }
+    .header h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffd700, #ff1493);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+    .bonus-notice {
+      background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,165,0,0.2));
+      border: 2px solid #ffd700;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(255,215,0,0.2);
+    }
+    .bonus-notice h3 { color: #ffd700; font-size: 1.3rem; margin-bottom: 8px; }
+    .section {
+      background: rgba(15,15,35,0.8);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+      border: 1px solid rgba(255,215,0,0.1);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .section h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      background: linear-gradient(135deg, #ffd700, #ff1493);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      border-bottom: 2px solid rgba(255,215,0,0.2);
+    }
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    .quick-btn {
+      padding: 12px 16px;
+      border: 2px solid rgba(255,215,0,0.3);
+      border-radius: 12px;
+      background: rgba(0,0,0,0.4);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .quick-btn:hover { border-color: #ffd700; background: rgba(255,215,0,0.1); }
+    .quick-btn .player-name { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .quick-btn .punti { font-size: 1.1rem; margin-bottom: 2px; }
+    .quick-btn .descrizione { font-size: 0.75rem; opacity: 0.9; }
+    .pre-mezzanotte { border-color: #ffd700 !important; background: rgba(255,215,0,0.05) !important; }
+    .form-group { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .form-row { display: flex; flex-direction: column; gap: 8px; }
+    .form-row label { font-weight: 500; font-size: 0.95rem; opacity: 0.9; }
+    select, input { padding: 14px 16px; border: 2px solid rgba(255,215,0,0.3); border-radius: 12px; background: rgba(0,0,0,0.4); color: #fff; font-size: 1rem; }
+    select:focus, input:focus { outline: none; border-color: #ffd700; box-shadow: 0 0 0 3px rgba(255,215,0,0.2); }
+    .btn-primary {
+      grid-column: 1 / -1;
+      padding: 16px 32px;
+      background: linear-gradient(135deg, #ffd700, #ff1493);
+      color: #000;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 15px 35px rgba(255,215,0,0.4); }
+    .btn-new-rule { background: linear-gradient(135deg, #00ff88, #00cc6a); }
+    .btn-reset { background: linear-gradient(135deg, #ff6b6b, #ff5252); }
+    .btn-pre-mezzanotte { background: linear-gradient(135deg, #ffd700, #ff8c00); }
+    .bet-section { background: linear-gradient(135deg, rgba(0,255,136,0.2), rgba(0,255,136,0.1)); border: 1px solid rgba(0,255,136,0.3); }
+    .bet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .bet-card { background: rgba(0,0,0,0.5); padding: 20px; border-radius: 16px; border: 2px solid rgba(0,255,136,0.4); }
+    .rules-container { max-height: 400px; overflow-y: auto; }
+    .rule-item {
+      background: rgba(255,255,255,0.05);
+      padding: 12px 16px;
+      margin: 8px 0;
+      border-radius: 12px;
+      border-left: 4px solid #ffd700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+    .rule-item:hover { background: rgba(255,215,0,0.1); transform: translateX(4px); }
+    .rule-text { font-size: 0.95rem; }
+    .delete-rule, .delete-score { background: #ff6b6b; color: white; border: none; border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 0.8rem; margin-left: 8px; }
+    table { width: 100%; border-collapse: collapse; background: rgba(255,255,255,0.02); border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    th { background: linear-gradient(135deg, #ffd700, #ff1493); color: #000; padding: 16px 12px; font-weight: 600; text-align: left; }
+    td { padding: 16px 12px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    tr:hover td { background: rgba(255,215,0,0.1); }
+    .oggi { color: #ffd700; font-weight: 700; font-size: 1.4rem; }
+    .pre-mezzanotte-text { color: #ff8c00; font-size: 0.85rem; font-weight: 500; }
+    .domani { color: #00ff88; font-weight: 700; font-size: 1.3rem; }
+    .finale { color: #ff1493; font-weight: 800; font-size: 1.5rem; text-shadow: 0 0 12px rgba(255,20,147,0.5); }
+    .log { background: linear-gradient(135deg, rgba(0,255,136,0.2), rgba(0,255,136,0.1)); border: 1px solid rgba(0,255,136,0.3); border-radius: 12px; padding: 16px; margin-top: 20px; font-weight: 500; }
+    .reset-section { text-align: center; padding: 20px; background: rgba(255,107,107,0.1); border: 1px solid rgba(255,107,107,0.3); border-radius: 12px; }
+    .predefined-rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-bottom: 20px; }
+    .predefined-rule { 
+      background: rgba(0,255,136,0.1); 
+      border: 2px solid rgba(0,255,136,0.3); 
+      border-radius: 12px; 
+      padding: 16px; 
+      cursor: pointer; 
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    .predefined-rule:hover { background: rgba(0,255,136,0.2); transform: translateY(-2px); }
+    @media (max-width: 768px) { 
+      .form-group, .bet-grid, .quick-actions, .predefined-rules { grid-template-columns: 1fr; } 
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎉 Fanta Pedrocchi 2026 🎉</h1>
+      <p>Sara, Camilla, Marta, Vera, Ale – La battaglia dei due giorni!</p>
+    </div>
+
+    <!-- BONUS PRE-MEZZANOTTE -->
+    <div class="bonus-notice">
+      <h3>⚠️ BONUS PRE-MEZZANOTTE</h3>
+      <p><strong>*1.5x per tutti i punti segnati PRIMA di mezzanotte</strong><br>
+      Es: +3 punti prima = contano <strong>4.5</strong> nel totale finale!</p>
+    </div>
+
+    <!-- RESET TOTALE -->
+    <div class="section reset-section">
+      <h2>🔄 RESET COMPLETO</h2>
+      <button class="btn-primary btn-reset" onclick="resetTutto()" style="padding:12px 24px;font-size:1rem;">🗑️ AZZERO TUTTO</button>
+    </div>
+
+    <!-- PRE-MEZZANOTTE O DOPO? -->
+    <div class="section">
+      <h2>⏰ Quando sono stati segnati i punti?</h2>
+      <div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn-primary btn-pre-mezzanotte" onclick="setTempoPunti('pre')">🌙 PRE-MEZZANOTTE (x1.5)</button>
+        <button class="btn-primary" onclick="setTempoPunti('post')">🌅 DOPO MEZZANOTTE (x1)</button>
+      </div>
+      <p id="tempo-info" style="text-align:center;margin-top:15px;color:#ffd700;font-weight:500;">Seleziona prima di aggiungere punti</p>
+    </div>
+
+    <!-- PREDEFINED RULES -->
+    <div class="section">
+      <h2>⚡ Regole Predefinite</h2>
+      <div class="predefined-rules">
+        <div class="predefined-rule" onclick="aggiungiRegolaPredefinita('Chi rompe un bicchiere', 1)">🥛 Rompe bicchiere<br><span style="font-size:1.2rem; font-weight:700;">+1</span></div>
+        <div class="predefined-rule" onclick="aggiungiRegolaPredefinita('Chi ne rompe più di uno', 3)">🥛 Rompe più bicchieri<br><span style="font-size:1.2rem; font-weight:700;">+3</span></div>
+        <div class="predefined-rule" onclick="aggiungiRegolaPredefinita('Chi sbocca', 3)">🍾 Sbocca<br><span style="font-size:1.2rem; font-weight:700;">+3</span></div>
+        <div class="predefined-rule" onclick="aggiungiRegolaPredefinita('Chi rimorchia', 3)">💋 Rimorchia<br><span style="font-size:1.2rem; font-weight:700;">+3</span></div>
+        <div class="predefined-rule" onclick="aggiungiRegolaPredefinita('Chi fa cadere un piatto', 2)">🍽️ Piatto cade<br><span style="font-size:1.2rem; font-weight:700;">+2</span></div>
+        <div class="predefined-rule" onclick="aggiungiRegolaPredefinita('Chi fa cadere un piatto addosso a qualcuno', 4)">🍽️ Piatto su qualcuno<br><span style="font-size:1.2rem; font-weight:700;">+4</span></div>
+      </div>
+      <div class="predefined-rules">
+        <div class="predefined-rule" onclick="aggiungiRegolaPredefinita('Chi si fa beccare a bere', 1)">🍷 Beccata a bere<br><span style="font-size:1.2rem; font-weight:700;">+1</span></div>
+        <div class="predefined-rule" onclick="aggiungiRegolaPredefinita('Chi litiga', 2)">😡 Litiga<br><span style="font-size:1.2rem; font-weight:700;">+2</span></div>
+        <div class="predefined-rule" onclick="aggiungiRegolaPredefinita('Chi sta su', 3)">😴 Sta su<br><span style="font-size:1.2rem; font-weight:700;">+3</span></div>
+        <div class="predefined-rule" onclick="aggiungiRegolaPredefinita('Chi se ne va alle 2: una buona dormita', 3)">😴 Va via alle 2<br><span style="font-size:1.2rem; font-weight:700;">+3</span></div>
+        <div class="predefined-rule" onclick="aggiungiRegolaPredefinita('Chi si addormenta', 3)">💤 Si addormenta<br><span style="font-size:1.2rem; font-weight:700;">+3</span></div>
+        <div class="predefined-rule" onclick="aggiungiRegolaPredefinita('Chi assaggia ogni portata', 3)">🍽️ Assaggia tutto<br><span style="font-size:1.2rem; font-weight:700;">+3</span></div>
+      </div>
+      <div class="predefined-rules">
+        <div class="predefined-rule" onclick="aggiungiRegolaPredefinita('Chi torna a casa con un bottino', 2)">💰 Bottino<br><span style="font-size:1.2rem; font-weight:700;">+2</span></div>
+      </div>
+    </div>
+
+    <!-- AGGIUNGI NUOVE REGOLE -->
+    <div class="section">
+      <h2>➕ Nuova Regola Personalizzata</h2>
+      <div class="form-group">
+        <div class="form-row">
+          <label>Descrizione regola</label>
+          <input type="text" id="nuova-regola" placeholder="es. chi balla sul bancone">
+        </div>
+        <div class="form-row">
+          <label>Punti</label>
+          <input type="number" id="punti-regola" value="3" min="-5" max="10">
+        </div>
+      </div>
+      <button class="btn-primary btn-new-rule" onclick="aggiungiRegola()">➕ AGGIUNGI REGOLA</button>
+    </div>
+
+    <!-- REGOLAMENTO -->
+    <div class="section">
+      <h2>⚡ Regole Attive</h2>
+      <div class="rules-container" id="regole-container"></div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="section">
+      <h2>⚡ Quick Actions <span class="pre-mezzanotte-text" id="bonus-info">(Bonus x1.5 attivo)</span></h2>
+      <div class="quick-actions" id="quick-actions"></div>
+      <button class="btn-primary btn-reset" onclick="cancellaQuickActions()" style="margin-top:15px;padding:10px 20px;">🗑️ Nascondi Quick Actions</button>
+    </div>
+
+    <!-- CLASSIFICHE -->
+    <div class="section">
+      <h2>🏆 Oggi</h2>
+      <table id="classifica-oggi">
+        <thead><tr><th>Giocatore</th><th>Punti Grezzi</th><th>Bonus Applicato</th><th></th></tr></thead>
+        <tbody>
+          <tr><td contenteditable>Sara</td><td id="sara-oggi-grezzi">0</td><td class="oggi" id="sara-oggi">0</td><td><button class="delete-score" onclick="resetGiocatore('sara-oggi')">🗑️</button></td></tr>
+          <tr><td contenteditable>Camilla</td><td id="camilla-oggi-grezzi">0</td><td class="oggi" id="camilla-oggi">0</td><td><button class="delete-score" onclick="resetGiocatore('camilla-oggi')">🗑️</button></td></tr>
+          <tr><td contenteditable>Marta</td><td id="marta-oggi-grezzi">0</td><td class="oggi" id="marta-oggi">0</td><td><button class="delete-score" onclick="resetGiocatore('marta-oggi')">🗑️</button></td></tr>
+          <tr><td contenteditable>Vera</td><td id="vera-oggi-grezzi">0</td><td class="oggi" id="vera-oggi">0</td><td><button class="delete-score" onclick="resetGiocatore('vera-oggi')">🗑️</button></td></tr>
+          <tr><td contenteditable>Ale</td><td id="ale-oggi-grezzi">0</td><td class="oggi" id="ale-oggi">0</td><td><button class="delete-score" onclick="resetGiocatore('ale-oggi')">🗑️</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>📅 Domani</h2>
+      <table id="classifica-domani">
+        <thead><tr><th>Giocatore</th><th>Punti</th><th></th></tr></thead>
+        <tbody>
+          <tr><td contenteditable>Sara</td><td class="domani" id="sara-domani">0</td><td><button class="delete-score" onclick="resetGiocatore('sara-domani')">🗑️</button></td></tr>
+          <tr><td contenteditable>Camilla</td><td class="domani" id="camilla-domani">0</td><td><button class="delete-score" onclick="resetGiocatore('camilla-domani')">🗑️</button></td></tr>
+          <tr><td contenteditable>Marta</td><td class="domani" id="marta-domani">0</td><td><button class="delete-score" onclick="resetGiocatore('marta-domani')">🗑️</button></td></tr>
+          <tr><td contenteditable>Vera</td><td class="domani" id="vera-domani">0</td><td><button class="delete-score" onclick="resetGiocatore('vera-domani')">🗑️</button></td></tr>
+          <tr><td contenteditable>Ale</td><td class="domani" id="ale-domani">0</td><td><button class="delete-score" onclick="resetGiocatore('ale-domani')">🗑️</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>🏁 Totale Finale</h2>
+      <table id="classifica-finale">
+        <thead><tr><th>Giocatore</th><th>Oggi (con bonus)</th><th>Domani</th><th class="finale">Totale</th></tr></thead>
+        <tbody>
+          <tr><td contenteditable>Sara</td><td id="sara-oggi-tot">0</td><td id="sara-domani-tot">0</td><td class="finale" id="sara-finale">0</td></tr>
+          <tr><td contenteditable>Camilla</td><td id="camilla-oggi-tot">0</td><td id="camilla-domani-tot">0</td><td class="finale" id="camilla-finale">0</td></tr>
+          <tr><td contenteditable>Marta</td><td id="marta-oggi-tot">0</td><td id="marta-domani-tot">0</td><td class="finale" id="marta-finale">0</td></tr>
+          <tr><td contenteditable>Vera</td><td id="vera-oggi-tot">0</td><td id="vera-domani-tot">0</td><td class="finale" id="vera-finale">0</td></tr>
+          <tr><td contenteditable>Ale</td><td id="ale-oggi-tot">0</td><td id="ale-domani-tot">0</td><td class="finale" id="ale-finale">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    let fattoreTempo = 1.5; // CAMBIATO: 1.5x pre-mezzanotte
+    const giocatori = ["sara","camilla","marta","vera","ale"];
+    let regoleAttive = [];
+
+    function setTempoPunti(tipo) {
+      fattoreTempo = (tipo === "pre") ? 1.5 : 1;
+      const info = document.getElementById("tempo-info");
+      const bonusInfo = document.getElementById("bonus-info");
+      if (tipo === "pre") {
+        info.textContent = "✅ Punti PRE-MEZZANOTTE (x1.5)";
+        bonusInfo.textContent = "(Bonus x1.5 attivo)";
+      } else {
+        info.textContent = "✅ Punti DOPO MEZZANOTTE (x1)";
+        bonusInfo.textContent = "(Bonus x1 attivo)";
+      }
+    }
+
+    function aggiungiRegolaPredefinita(descrizione, punti) {
+      document.getElementById("nuova-regola").value = descrizione;
+      document.getElementById("punti-regola").value = punti;
+      aggiungiRegola();
+    }
+
+    function aggiungiRegola() {
+      const desc = document.getElementById("nuova-regola").value.trim();
+      const punti = parseFloat(document.getElementById("punti-regola").value);
+      if (!desc || isNaN(punti)) return alert("Inserisci descrizione e punti validi!");
+      
+      const regolaId = 'regola-' + Date.now();
+      regoleAttive.push({id: regolaId, desc, punti});
+      
+      const container = document.getElementById("regole-container");
+      const div = document.createElement("div");
+      div.id = regolaId;
+      div.className = "rule-item";
+      const span = document.createElement("span");
+      span.className = "rule-text";
+      span.textContent = desc + " (" + (punti > 0 ? "+" : "") + punti + " punti)";
+      const btn = document.createElement("button");
+      btn.className = "delete-rule";
+      btn.textContent = "🗑️";
+      btn.onclick = () => eliminaRegola(regolaId);
+      div.appendChild(span);
+      div.appendChild(btn);
+      container.appendChild(div);
+
+      creaQuickActions(desc, punti);
+      document.getElementById("nuova-regola").value = "";
+      document.getElementById("punti-regola").value = "3";
+    }
+
+    function eliminaRegola(regolaId) {
+      regoleAttive = regoleAttive.filter(r => r.id !== regolaId);
+      document.getElementById(regolaId).remove();
+    }
+
+    function creaQuickActions(desc, punti) {
+      const qa = document.getElementById("quick-actions");
+      giocatori.forEach(g => {
+        const btnQ = document.createElement("button");
+        btnQ.className = "quick-btn" + (fattoreTempo === 1.5 ? " pre-mezzanotte" : "");
+        btnQ.onclick = () => aggiungiPunti(g, punti);
+
+        const nSpan = document.createElement("span");
+        nSpan.className = "player-name";
+        nSpan.textContent = g.charAt(0).toUpperCase() + g.slice(1);
+
+        const pSpan = document.createElement("span");
+        pSpan.className = "punti";
+        pSpan.textContent = (punti > 0 ? "+" : "") + punti;
+
+        const dSpan = document.createElement("span");
+        dSpan.className = "descrizione";
+        dSpan.textContent = desc;
+
+        btnQ.appendChild(nSpan);
+        btnQ.appendChild(pSpan);
+        btnQ.appendChild(dSpan);
+        qa.appendChild(btnQ);
+      });
+    }
+
+    function aggiungiPunti(giocatore, punti) {
+      const grezziId = giocatore + "-oggi-grezzi";
+      const oggiId = giocatore + "-oggi";
+      const grezzi = document.getElementById(grezziId);
+      const oggi = document.getElementById(oggiId);
+      
+      const nuovoGrezzo = parseFloat(grezzi.textContent) + punti;
+      grezzi.textContent = nuovoGrezzo;
+      oggi.textContent = (nuovoGrezzo * fattoreTempo).toFixed(1);
+      
+      aggiornaTotali();
+    }
+
+    function aggiornaTotali() {
+      giocatori.forEach(g => {
+        const oggiCell = document.getElementById(g + "-oggi");
+        const domaniCell = document.getElementById(g + "-domani");
+        const oggiTot = document.getElementById(g + "-oggi-tot");
+        const domaniTot = document.getElementById(g + "-domani-tot");
+        const finale = document.getElementById(g + "-finale");
+        
+        const o = parseFloat(oggiCell.textContent) || 0;
+        const d = parseFloat(domaniCell.textContent) || 0;
+        oggiTot.textContent = o.toFixed(1);
+        domaniTot.textContent = d.toFixed(1);
+        finale.textContent = (o + d).toFixed(1);
+      });
+    }
+
+    function resetGiocatore(idBase) {
+      const cell = document.getElementById(idBase);
+      if (cell) cell.textContent = "0";
+      if (idBase.includes("-oggi")) {
+        const grezzi = document.getElementById(idBase.replace("-oggi", "-oggi-grezzi"));
+        if (grezzi) grezzi.textContent = "0";
+      }
+      aggiornaTotali();
+    }
+
+    function resetTutto() {
+      if (!confirm("⚠️ Sei sicuro di voler azzerare TUTTO? Non si può tornare indietro!")) return;
+      giocatori.forEach(g => {
+        document.getElementById(g + "-oggi-grezzi").textContent = "0";
+        document.getElementById(g + "-oggi").textContent = "0";
+        document.getElementById(g + "-domani").textContent = "0";
+        document.getElementById(g + "-oggi-tot").textContent = "0";
+        document.getElementById(g + "-domani-tot").textContent = "0";
+        document.getElementById(g + "-finale").textContent = "0";
+      });
+      document.getElementById("regole-container").innerHTML = "";
+      document.getElementById("quick-actions").innerHTML = "";
+      regoleAttive = [];
+      setTempoPunti('pre'); // Torna a 1.5x pre-mezzanotte
+    }
+
+    function cancellaQuickActions() {
+      document.getElementById("quick-actions").innerHTML = "";
+    }
+  </script>
+</body>
+</html>
